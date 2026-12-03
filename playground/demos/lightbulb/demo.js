@@ -617,6 +617,7 @@ function renderInfo(info) {
   info.innerHTML = `
     <div class="cg-info">
       <h2>Dexterous light-bulb assembly</h2>
+      <p>Based on OmniReset and Success-Guided Sampling.</p>
       <ul class="cg-refs">${REFERENCES.map(refItem).join('')}</ul>
       <div class="cg-section-title">Credits</div>
       <p class="cg-credits">Physics by <a href="https://mujoco.org" target="_blank" rel="noopener">MuJoCo 4</a> (WebAssembly build),
