@@ -617,6 +617,7 @@ function renderInfo(info) {
   info.innerHTML = `
     <div class="cg-info">
       <h2>Dexterous light-bulb assembly</h2>
+      <ul class="cg-refs">${REFERENCES.map(refItem).join('')}</ul>
       <div class="cg-section-title">Credits</div>
       <p class="cg-credits">Physics by <a href="https://mujoco.org" target="_blank" rel="noopener">MuJoCo 4</a> (WebAssembly build),
       inference by <a href="https://onnxruntime.ai" target="_blank" rel="noopener">ONNX Runtime Web</a>, rendering by
@@ -625,4 +626,32 @@ function renderInfo(info) {
       <a href="https://github.com/google-deepmind/mujoco_menagerie" target="_blank" rel="noopener">MuJoCo Menagerie</a>;
       hand model by Wuji Technology.</p>
     </div>`;
+}
+
+const REFERENCES = [
+  {
+    title: 'Emergent Dexterity via Diverse Resets and Large-Scale Reinforcement Learning',
+    authors: 'Patrick Yin, Tyler Westenbroek, Octi Zhang, Joshua Tran, Ignacio Dagnino, Eeshani Shilamkar, Numfor Mbiziwo-Tiapo, Simran Bagaria, Xinlei Liu, Galen Mullins, Andrey Kolobov, Abhishek Gupta',
+    year: 2026,
+    webpage: 'https://weirdlabuw.github.io/omnireset/',
+    arxiv: '2603.15789',
+  },
+  {
+    title: 'A Balanced Data Diet: Addressing the Exploration Bottleneck in Mega-Scale RL for Robot Control',
+    authors: 'Octi Zhang, Mateo Guaman Castro, Patrick Yin, Ignacio Dagnino, Abhishek Gupta, Rosario Scalise, Byron Boots',
+    year: 2026,
+    webpage: 'https://sgs-rl.github.io/',
+    arxiv: '2610.12465',
+  },
+];
+
+function refItem(r) {
+  return `
+    <li>
+      <div class="cg-ref-title">${r.title}</div>
+      <div class="cg-ref-authors">${r.authors} · ${r.year}</div>
+      <div class="cg-ref-links">
+        <a href="${r.webpage}" target="_blank" rel="noopener">webpage</a><a href="https://arxiv.org/abs/${r.arxiv}" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/${r.arxiv}" target="_blank" rel="noopener">PDF</a>
+      </div>
+    </li>`;
 }
